@@ -3,7 +3,11 @@ const core=require('../static/js/gallery-lighttable-core.js');
 const records=Object.values(JSON.parse(fs.readFileSync('data/gallery_photos.json')));
 const groups=[...Map.groupBy(records,r=>r.post)].map(([id,images])=>({id,images:images.map(p=>({...p,ratio:p.width/p.height}))}));
 const added=records.filter(r=>r.post==='/posts/2026/10/art-nummer-150/');assert.equal(added.length,1);assert.equal(added[0].map_private,true);
-const previousRecords=records.filter(r=>r.post!=='/posts/2026/10/art-nummer-150/');assert.equal(previousRecords.length,64);assert.equal(new Set(previousRecords.map(r=>r.post)).size,48);assert.equal(records.length,65);assert.equal(groups.length,49);assert.equal(new Set(records.map(r=>r.id)).size,65);
+const newNotice='/posts/2026/11/fler-sidensvansar/';
+const newPhotos=records.filter(r=>r.post===newNotice);
+assert.equal(newPhotos.length,1);assert.equal(newPhotos[0].map_position_unknown,true);
+assert.equal(newPhotos[0].date,'2026-11-30');
+const previousRecords=records.filter(r=>r.post!=='/posts/2026/10/art-nummer-150/'&&r.post!==newNotice);assert.equal(previousRecords.length,64);assert.equal(new Set(previousRecords.map(r=>r.post)).size,48);assert.equal(records.length,66);assert.equal(groups.length,50);assert.equal(new Set(records.map(r=>r.id)).size,66);
 for(const r of records)assert.ok(r.caption&&r.date_source&&r.date_label&&r.display_title);
 let seed=17;const pick=n=>{seed=(seed*1664525+1013904223)>>>0;return seed%n;};
 const sizes=[[284,558],[354,620],[532,368],[808,220],[620,398],[909,600],[1324,566],[1792,780]];
@@ -52,4 +56,4 @@ for(let cycle=0;cycle<1000;cycle++){
 assert.ok([...counts.values()].every(n=>n===1000),'Every group, including 5 images, gets one large view per cycle');
 const archive=records.find(r=>r.id==='img-2a6f344e5d06');assert.equal(archive.sort_date,'2010-08-07');assert.equal(archive.map_position_unknown,true);
 assert.ok(records.filter(r=>['img-caa59dd4ff51','img-9c4002f91706','img-4dd7877848e4'].includes(r.id)).every(r=>r.sort_date==='2026-05'));
-console.log('PASS: 65 verified records / 49 whole groups; dense board and 1–5-image large views at eight sizes; 1000 complete large-view cycles; every sequential swap preserves complete unique groups and its zoom target; provenance unchanged.');
+console.log('PASS: 66 verified records / 50 whole groups; dense board and 1–5-image large views at eight sizes; 1000 complete large-view cycles; every sequential swap preserves complete unique groups and its zoom target; provenance unchanged.');

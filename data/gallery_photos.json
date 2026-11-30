@@ -984,5 +984,21 @@
     "date_source": "Notisdatum 2026-10-31; fotograferingsdatum saknas i bildens EXIF.",
     "display_title": "Art nummer 150!",
     "map_private": true
+  },
+  "/images/posts/2026-11-30-fler-sidensvansar/sidensvansar.webp": {
+    "id": "img-fbe66a095652",
+    "url": "/images/posts/2026-11-30-fler-sidensvansar/sidensvansar.webp",
+    "post": "/posts/2026/11/fler-sidensvansar/",
+    "title": "Fler sidensvansar",
+    "date": "2026-11-30",
+    "width": 1664,
+    "height": 1253,
+    "thumb": "/images/posts/2026-11-30-fler-sidensvansar/c2lkZW5zdmFuc2FyLndlYnA-thumb-b64.jpg",
+    "caption": "En flock sidensvansar sitter i ett träd intill bensinmackens prisskylt på Turistgatan.",
+    "date_label": "30 november 2026",
+    "sort_date": "2026-11-30",
+    "date_source": "Bild från Håkans egen observation den 30 november 2026, uppgett i samband med notisen.",
+    "display_title": "Fler sidensvansar",
+    "map_position_unknown": true
   }
 }
