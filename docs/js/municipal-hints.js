@@ -7,7 +7,8 @@
  function rank(municipal,year,guide,daily,taxonomy,now){
   const today=dates.stockholmDay(now);
   if(!municipal||!municipal.source||municipal.source.complete!==true||!Array.isArray(municipal.records))throw Error('Komplett kommununderlag saknas.');
-  if(!today||Number(today.slice(0,4))!==year||municipal.source.toDay!==today)throw Error('Tips visas när kommunens årslista är uppdaterad för idag.');
+  const throughDay=dates.plainDay(municipal.source.toDay);
+  if(!today||Number(today.slice(0,4))!==year||!throughDay||!throughDay.startsWith(year+'-')||throughDay>today)throw Error('Tips kräver ett daterat kommununderlag från innevarande år.');
   if(!taxonomy||taxonomy.version!=='AviList v2026'||!taxonomy.species||!taxonomy.verifiedAliases||!taxonomy.verifiedSourceParents)throw Error('Artmappningen kan inte verifieras.');
   const explicitParents={'Corvus corone cornix':'205976','Columba livia, domesticated populations':'102970'};
   function identity(latin){
@@ -28,7 +29,7 @@
    const day=seen.get(id);
    if(day)observations.push({species:sp.name,date:day});
   });
-  return predictions.rank({year,observations},guide,daily,now);
+  return {...predictions.rank({year,observations},guide,daily,now),throughDay,stale:throughDay<today};
  }
  return {rank};
 });

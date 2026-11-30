@@ -56,6 +56,7 @@ function mount(env){
    const cards=el('prediction-cards'),label=el('prediction-score');
    if(!cards||!label)return;
    cards.replaceChildren();
+   el('prediction-source').textContent='';
    if(!data){label.textContent='Tips visas när kommunens årslista har hämtats.';return;}
    if(!hintSources){label.textContent=hintFailure||'Beräknar aktuella tips …';return;}
    try{
@@ -66,7 +67,8 @@ function mount(env){
        cards.append(card);
      });
      label.textContent=(result.candidates.length?'Period: ':'Inga återstående arter har fynd i underlaget för perioden ')+env.StockholmDates.formatDay(result.today)+' till '+env.StockholmDates.formatDay(result.endDay)+' '+year+'.';
-     el('prediction-source').textContent='Tipsens historiska dagsunderlag är märkt '+(result.sourceDate||'okänt datum')+' och bygger på Artportalen och fältdagboken. Artguidens export är från '+(hintSources.guide.exportDate||'okänt datum')+'. Urvalet utesluter arter i kommunens aktuella årslista. Tipsen är en säsongsbedömning, inte nya observationer eller beräknade sannolikheter.';
+     label.textContent+=' Årsunderlag till och med '+env.StockholmDates.formatDay(result.throughDay)+' '+year+'.'+(result.stale?' Reservunderlag: tipsarterna kan redan ha setts efter detta datum.':'');
+     el('prediction-source').textContent='Tipsens historiska dagsunderlag är märkt '+(result.sourceDate||'okänt datum')+' och bygger på Artportalen och fältdagboken. Artguidens export är från '+(hintSources.guide.exportDate||'okänt datum')+'. Urvalet utesluter arter i kommunens kontrollerade årsunderlag till och med '+result.throughDay+'. Tipsen är en säsongsbedömning, inte nya observationer eller beräknade sannolikheter.';
    }catch(e){label.textContent=e.message;}
  }
  async function loadHintSources(){

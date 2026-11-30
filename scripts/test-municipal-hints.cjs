@@ -25,13 +25,16 @@ assert.deepEqual(names(added),['Kungsfiskare']);
 const otherDates=clone(data);
 otherDates.records.push({day:'2025-11-20',scientificName:'Asio flammeus'},{day:'2026-11-21',scientificName:'Alcedo atthis'});
 assert.deepEqual(names(otherDates),names(data));
-assert.throws(()=>names({...data,source:{...data.source,toDay:'2026-11-19'}}),/uppdaterad för idag/);
+const dated=hints.rank({...data,source:{...data.source,toDay:'2026-11-19'}},2026,guide,daily,taxonomy,now);
+assert.deepEqual([dated.today,dated.throughDay,dated.stale],['2026-11-20','2026-11-19',true]);
+assert.throws(()=>names({...data,source:{...data.source,toDay:'2026-11-21'}}),/daterat kommununderlag/);
 assert.throws(()=>names({...data,source:{complete:false,toDay:'2026-11-20'}}),/Komplett kommununderlag/);
 assert.throws(()=>names({...data,records:[{day:'2026-01-01',scientificName:'Unknown species'}]}),/Artmappning saknas/);
 assert.throws(()=>hints.rank(data,2026,guide,daily,{...taxonomy,verifiedSourceParents:{}},now),/Artmappning saknas/);
 assert.throws(()=>hints.rank(data,2026,{species:[...guide.species,{name:'Kråka',latin:'Corvus corone'}]},daily,taxonomy,now),/överlappande/);
-// Stockholm midnight and the year boundary must not reuse yesterday's suggestions.
-assert.throws(()=>hints.rank(data,2026,guide,daily,taxonomy,new Date('2026-11-20T23:00:00Z')),/uppdaterad för idag/);
-assert.throws(()=>hints.rank(data,2026,guide,daily,taxonomy,new Date('2026-12-31T23:00:00Z')),/uppdaterad för idag/);
+// At Stockholm midnight compute a fresh season window but date the complete fallback.
+const midnight=hints.rank(data,2026,guide,daily,taxonomy,new Date('2026-11-20T23:00:00Z'));
+assert.deepEqual([midnight.today,midnight.throughDay,midnight.stale],['2026-11-21','2026-11-20',true]);
+assert.throws(()=>hints.rank(data,2026,guide,daily,taxonomy,new Date('2026-12-31T23:00:00Z')),/daterat kommununderlag/);
 assert.deepEqual(data.records,[{day:'2026-01-01',scientificName:'Corvus corone'},{day:'2026-01-02',scientificName:'Columba livia'}]);
 console.log('PASS municipal hints: verified identities, exclusion, dates, mapping errors, no data mutation.');
