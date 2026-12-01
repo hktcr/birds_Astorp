@@ -80,7 +80,7 @@ document.querySelector('.waxwing-video-link')?.addEventListener('click', functio
   <a class="waxwing-notice-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=56.127174%2C12.915555" aria-label="Öppna större karta över fyndplatsen i Google Maps">
     <img src="/images/posts/2026-11-30-fler-sidensvansar/turistgatan-karta.svg?v=2" alt="St1 vid Turistgatan i Åstorp, markerad med en röd punkt" width="600" height="360" loading="lazy">
   </a>
-  <figcaption>Punkten visar St1 på Turistgatan, inte det exakta trädet. <a href="https://www.google.com/maps/search/?api=1&amp;query=56.127174%2C12.915555">Öppna i Google Maps</a>.</figcaption>
+  <figcaption><a href="https://www.google.com/maps/search/?api=1&amp;query=56.127174%2C12.915555">Öppna i Google Maps</a>.</figcaption>
   <p class="waxwing-map-source">Kartunderlag: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMaps bidragsgivare</a>.</p>
 </figure>
 </div>
