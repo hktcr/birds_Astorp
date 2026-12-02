@@ -37,6 +37,11 @@ function mount(env){
    if(s.fromDay!==(year-1)+'-01-01'||!s.toDay.startsWith(year+'-')||s.toDay>env.MunicipalLive.stockholmDay(now)||Date.parse(s.retrievedAt)>+now)throw Error('Underlagets år eller hämtningstid stämmer inte.');
    return result;
  }
+ function speciesCard(name){
+   const link=create('a','prediction-card');
+   link.href=base+'utforska/?art='+encodeURIComponent(name);
+   return link;
+ }
  function sourceLink(id){
    const a=create('a','trail-source','Artportalen');
    a.href='https://www.artportalen.se/Sighting/'+id.split(':').at(-1);
@@ -62,7 +67,7 @@ function mount(env){
    try{
      const result=env.MunicipalHints.rank(data,year,hintSources.guide,hintSources.daily,hintSources.taxonomy,new env.Date());
      result.candidates.forEach(candidate=>{
-       const card=create('div','prediction-card');
+       const card=speciesCard(candidate.name);
        card.append(create('span','prediction-species',candidate.name));
        cards.append(card);
      });
@@ -86,7 +91,7 @@ function mount(env){
    const latestNames=m.days.length?m.days[0][1].map(r=>r.name).sort((a,b)=>a.localeCompare(b,'sv')):[];
    el('latest-species').textContent=latestNames.length?(latestNames.length===1?'Senaste art: ':'Senaste arter: ')+new Intl.ListFormat('sv',{style:'long',type:'conjunction'}).format(latestNames)+' – '+dateLabel(m.latest)+'.':'Inga arter i det kontrollerade urvalet.';
    const recent=el('recent-species');recent.replaceChildren();
-   m.recent.forEach(r=>{const card=create('div','prediction-card');card.append(create('span','prediction-species',r.name),create('span','prediction-meta',dateLabel(r.day)));recent.append(card);});
+   m.recent.forEach(r=>{const card=speciesCard(r.name);card.append(create('span','prediction-species',r.name),create('span','prediction-meta',dateLabel(r.day)));recent.append(card);});
    const trail=el('trail-timeline');trail.replaceChildren();
    m.days.forEach(([day,rows],i)=>{
      const item=create('div','trail-item'+(i===0?' trail-item-latest':''));

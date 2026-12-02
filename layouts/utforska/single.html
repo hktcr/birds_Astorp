@@ -1,0 +1,20 @@
+{{ define "main" }}
+<article class="container" style="max-width:52rem;padding:2rem 1rem;margin:auto">
+  <h1>Utforska Åstorps fåglar</h1>
+  <p>Vilka dagar på året har en art rapporterats i Åstorp? Sök bland arterna i det historiska underlaget från Artportalen och fältdagboken.</p>
+  <form id="artval" method="get">
+    <label for="art">Art</label>
+    <input id="art" name="art" type="search" list="artnamn" required>
+    <datalist id="artnamn"></datalist>
+    <button class="home-button" type="submit">Visa historik</button>
+  </form>
+  <p id="kallstatus" role="status">Hämtar det historiska underlaget …</p>
+  <section id="historik" hidden aria-labelledby="vald-art">
+    <h2 id="vald-art"></h2>
+    <p>För varje kalenderdag visas hur många olika år arten har rapporterats den dagen. Flera rapporter samma dag och år räknas en gång. Luckor kan bero på hur ofta platsen besökts eller fynd rapporterats.</p>
+    <div id="manader"></div>
+  </section>
+  <noscript>Aktivera JavaScript för att söka i historiken.</noscript>
+</article>
+<script defer src="{{ "js/utforska.js" | relURL }}?v={{ readFile "static/js/utforska.js" | sha256 }}" data-source="{{ "data/species_days_historic.json" | relURL }}"></script>
+{{ end }}

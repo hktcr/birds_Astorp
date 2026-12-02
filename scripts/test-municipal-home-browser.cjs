@@ -48,7 +48,11 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.locator('#more-days').count(),0);
    await page.waitForFunction(n=>document.querySelectorAll('#prediction-cards .prediction-species').length===n,expectedHints.length);
    assert.deepEqual(await page.locator('#prediction-cards .prediction-species').allTextContents(),expectedHints);
-   assert.equal(await page.locator('#prediction-cards a, #prediction-cards button').count(),0);
+   for(const card of await page.locator('#prediction-cards a, #recent-species a').all()){
+     const url=new URL(await card.getAttribute('href'),origin);
+     assert.equal(url.pathname,'/utforska/');
+     assert.equal(url.searchParams.get('art'),await card.locator('.prediction-species').innerText());
+   }
    assert.equal(await page.evaluate(()=>document.querySelector('#recent-species').closest('section').nextElementSibling.id), 'prediction-section');
    const numbers=await page.locator('#trail-timeline .trail-species-number').allTextContents();
    assert.deepEqual(numbers.map(n=>Number(n.replace(/[^0-9]/g,''))),Array.from({length:expected.count},(_,i)=>expected.count-i));
@@ -79,8 +83,8 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.evaluate(()=>document.activeElement.id),'year-comparison-open');
 
    if(viewport.width<768)await page.locator('#mobile-menu-btn').click();
-   await page.locator('.home-year-menu summary').click();
-   await page.getByRole('link',{name:'Håkans fågelår 2026',exact:true}).click();
+   await page.getByRole('link',{name:'Håkans 2026',exact:true}).click();
+   await page.getByRole('link',{name:'Årsprojekt och status',exact:true}).click();
    await page.waitForFunction(n=>document.querySelector('#species-count')?.textContent===String(n),personalCount);
    assert.equal(await page.locator('.municipal-home-page').count(),0);
    await page.screenshot({path:path.join(output,'personal-'+viewport.width+'.png'),fullPage:false});

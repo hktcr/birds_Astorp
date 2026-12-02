@@ -21,70 +21,63 @@ publishDir = 'docs'
     pageRef = '/'
     weight = 10
   [[menus.main]]
-    name = 'Notiser'
-    pageRef = '/posts/'
-    weight = 15
-  [[menus.main]]
-    name = 'Årshjul'
-    pageRef = '/artguide/'
-    weight = 25
-#  [[menus.main]]
-#    name = 'Fenologi'
-#    pageRef = '/fenologi/'
-#    weight = 26
-  [[menus.main]]
-    name = 'Efterlysta'
-    pageRef = '/efterlysta/'
-    weight = 26
-  [[menus.main]]
-    name = 'Horisonten'
-    pageRef = '/vader/'
-    weight = 27
-  [[menus.main]]
-    name = 'Galleri'
-    pageRef = '/galleri/'
-    weight = 28
-  [[menus.main]]
-    name = 'Aktuella observationer'
-    pageRef = '/faltpulsen/'
-    weight = 29
-  [[menus.main]]
-    name = 'Fågelår'
-    identifier = 'fagelar'
+    name = 'Listor'
+    identifier = 'listor'
     weight = 20
-  [[menus.main]]
-    name = 'Kommunens fågelår 2026'
-    pageRef = '/'
-    parent = 'fagelar'
-    weight = 1
   [[menus.main]]
     name = 'Kommunens årslista'
     pageRef = '/arslista/'
-    parent = 'fagelar'
+    parent = 'listor'
+    weight = 1
+  [[menus.main]]
+    name = 'Utforska'
+    identifier = 'utforska'
+    weight = 30
+  [[menus.main]]
+    name = 'Sök en art'
+    pageRef = '/utforska/'
+    parent = 'utforska'
+    weight = 0
+  [[menus.main]]
+    name = 'Aktuella observationer'
+    pageRef = '/faltpulsen/'
+    parent = 'utforska'
+    weight = 1
+  [[menus.main]]
+    name = 'Årshjul'
+    pageRef = '/artguide/'
+    parent = 'utforska'
     weight = 2
   [[menus.main]]
-    name = 'Håkans fågelår 2026'
-    pageRef = '/mitt-fagelar-2026/'
-    parent = 'fagelar'
+    name = 'Efterlysta'
+    pageRef = '/efterlysta/'
+    parent = 'utforska'
     weight = 3
   [[menus.main]]
-    name = 'Håkans årslista'
-    pageRef = '/hakans-arslista-2026/'
-    parent = 'fagelar'
+    name = 'Horisonten'
+    pageRef = '/vader/'
+    parent = 'utforska'
     weight = 4
   [[menus.main]]
-    name = 'Håkans krysskarta'
-    pageRef = '/karta/'
-    parent = 'fagelar'
-    weight = 5
+    name = 'Notiser'
+    pageRef = '/posts/'
+    weight = 40
+  [[menus.main]]
+    name = 'Galleri'
+    pageRef = '/galleri/'
+    weight = 50
+  [[menus.main]]
+    name = 'Håkans 2026'
+    pageRef = '/sa-borjade-astorpsfaglar/'
+    weight = 60
   [[menus.main]]
     name = 'Om'
     pageRef = '/om/'
-    weight = 40
+    weight = 70
   [[menus.main]]
     name = 'Kontakt'
     pageRef = '/kontakt/'
-    weight = 45
+    weight = 80
 
 
 # Params
