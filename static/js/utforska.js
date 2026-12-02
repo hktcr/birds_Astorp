@@ -20,7 +20,7 @@
     function show() {
       months.replaceChildren();
       section.hidden = true;
-      status.textContent = 'Underlaget är daterat ' + data._meta.generated + '.';
+      status.textContent = 'Underlaget för kalenderdagarna är daterat ' + data._meta.generated + '.';
       if (!input.value.trim()) return;
       const name = byName.get(normalize(input.value));
       if (!name) {
@@ -40,6 +40,7 @@
         months.append(heading, values);
       }
       section.hidden = false;
+      window.openObsExplorer(name);
     }
     form.addEventListener('submit', event => {
       event.preventDefault();

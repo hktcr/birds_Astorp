@@ -1,18 +1,31 @@
 {{ define "main" }}
+<style>
+  .utforska-karta .obs-explorer-grid { height: min(36rem, 76vh); min-height: 28rem }
+  @media(max-width: 760px) {
+    .utforska-karta .obs-explorer-grid { display: flex; flex-direction: column; height:auto }
+    .utforska-karta .obs-explorer-map-wrap { flex:none; height:19rem }
+    .utforska-karta .obs-explorer-panel { overflow:visible }
+    .utforska-karta .obs-explorer-list { max-height:18rem; overflow:auto }
+  }
+</style>
 <article class="container" style="max-width:52rem;padding:2rem 1rem;margin:auto">
   <h1>Utforska Åstorps fåglar</h1>
-  <p>Vilka dagar på året har en art rapporterats i Åstorp? Sök bland arterna i det historiska underlaget från Artportalen och fältdagboken.</p>
+  <p>Sök en art för att se var den har rapporterats i Åstorp. Färgen visar året för det senaste fyndet på varje lokal i kartunderlaget.</p>
   <form id="artval" method="get">
     <label for="art">Art</label>
     <input id="art" name="art" type="search" list="artnamn" required>
     <datalist id="artnamn"></datalist>
-    <button class="home-button" type="submit">Visa historik</button>
+    <button class="home-button" type="submit">Visa fyndplatser</button>
   </form>
   <p id="kallstatus" role="status">Hämtar det historiska underlaget …</p>
   <section id="historik" hidden aria-labelledby="vald-art">
     <h2 id="vald-art"></h2>
+    <p>Välj en tidsperiod för att filtrera lokaler efter deras senaste fynd. Klicka på en markör för att se lokalens namn, senaste fynddatum och sammanlagda antal fynd.</p>
+    <div class="utforska-karta">{{ partial "obs-explorer-grid.html" . }}</div>
+    <p><a href="https://mobil.artportalen.se/sok">Öppna Artportalens fyndsökning</a></p>
+    <details><summary>Fynd per kalenderdag</summary>
     <p>För varje kalenderdag visas hur många olika år arten har rapporterats den dagen. Flera rapporter samma dag och år räknas en gång. Luckor kan bero på hur ofta platsen besökts eller fynd rapporterats.</p>
-    <div id="manader"></div>
+    <div id="manader"></div></details>
   </section>
   <noscript>Aktivera JavaScript för att söka i historiken.</noscript>
 </article>

@@ -250,53 +250,16 @@
     </script>
 
     <!-- Observation Explorer (karta + lista) -->
+    {{ if ne .Type "utforska" }}
     <dialog id="obs-explorer-dialog" class="obs-explorer-dialog">
         <div class="obs-explorer-container">
             <button class="obs-explorer-close" onclick="closeObsExplorer()" aria-label="Stäng">&times;</button>
             <h2 id="obs-explorer-title" class="obs-explorer-title">Historiska fyndplatser</h2>
 
-            <div class="obs-explorer-grid">
-                <!-- Map -->
-                <div class="obs-explorer-map-wrap">
-                    <div id="obs-explorer-map" class="obs-explorer-map"></div>
-                </div>
-
-                <!-- Side panel -->
-                <div class="obs-explorer-panel">
-                    <!-- Time filter pills -->
-                    <div class="obs-explorer-filters">
-                        <button class="obs-period-pill active" data-period="all">Alla</button>
-                        <button class="obs-period-pill" data-period="current">I år</button>
-                        <button class="obs-period-pill" data-period="last-year">Förra året</button>
-                        <button class="obs-period-pill" data-period="decade">2–10 år</button>
-                        <button class="obs-period-pill" data-period="older">Äldre</button>
-                    </div>
-
-                    <!-- Stats -->
-                    <div id="obs-explorer-stats" class="obs-explorer-stats">Laddar...</div>
-
-                    <!-- Legend -->
-                    <div class="obs-explorer-legend">
-                        <div class="legend-item"><span class="legend-dot" style="background: #dc2626;"></span>I år</div>
-                        <div class="legend-item"><span class="legend-dot" style="background: #f97316;"></span>Förra året</div>
-                        <div class="legend-item"><span class="legend-dot" style="background: #eab308;"></span>2–10 år</div>
-                        <div class="legend-item"><span class="legend-dot" style="background: #9ca3af;"></span>Äldre</div>
-                    </div>
-
-                    <!-- List -->
-                    <div id="obs-explorer-list" class="obs-explorer-list"></div>
-
-                    <!-- Loading state -->
-                    <div id="obs-explorer-loading" class="obs-explorer-loading" style="display: none;">Laddar fyndplatser...</div>
-
-                    <!-- Disclaimer -->
-                    <p class="obs-explorer-disclaimer">
-                        Observera att allmänna fåglar ofta underrapporteras på Artportalen. Även för vanliga arter kan antalet fyndplatser vara lågt.
-                    </p>
-                </div>
-            </div>
+            {{ partial "obs-explorer-grid.html" . }}
         </div>
     </dialog>
+    {{ end }}
 
     <style>
         /* ─── OBS EXPLORER DIALOG ─── */
@@ -604,7 +567,7 @@
         }
     </style>
 
-    <script src="/js/obs-explorer.js"></script>
+    <script src="/js/obs-explorer.js{{ if eq .Type "utforska" }}?v={{ readFile "static/js/obs-explorer.js" | sha256 }}{{ end }}"></script>
 
     <!-- Leaflet for location popup maps -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">

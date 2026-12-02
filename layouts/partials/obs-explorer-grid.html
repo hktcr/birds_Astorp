@@ -1,0 +1,40 @@
+<div class="obs-explorer-grid">
+                <!-- Map -->
+                <div class="obs-explorer-map-wrap">
+                    <div id="obs-explorer-map" class="obs-explorer-map"></div>
+                </div>
+
+                <!-- Side panel -->
+                <div class="obs-explorer-panel">
+                    <!-- Time filter pills -->
+                    <div class="obs-explorer-filters">
+                        <button class="obs-period-pill active" data-period="all">Alla</button>
+                        <button class="obs-period-pill" data-period="current">I år</button>
+                        <button class="obs-period-pill" data-period="last-year">Förra året</button>
+                        <button class="obs-period-pill" data-period="decade">2–10 år</button>
+                        <button class="obs-period-pill" data-period="older">Äldre</button>
+                    </div>
+
+                    <!-- Stats -->
+                    <div id="obs-explorer-stats" class="obs-explorer-stats">Laddar...</div>
+
+                    <!-- Legend -->
+                    <div class="obs-explorer-legend">
+                        <div class="legend-item"><span class="legend-dot" style="background: {{ if eq .Type "utforska" }}#205d3e{{ else }}#dc2626{{ end }};"></span>I år</div>
+                        <div class="legend-item"><span class="legend-dot" style="background: {{ if eq .Type "utforska" }}#286781{{ else }}#f97316{{ end }};"></span>Förra året</div>
+                        <div class="legend-item"><span class="legend-dot" style="background: {{ if eq .Type "utforska" }}#8a5720{{ else }}#eab308{{ end }};"></span>2–10 år</div>
+                        <div class="legend-item"><span class="legend-dot" style="background: {{ if eq .Type "utforska" }}#706174{{ else }}#9ca3af{{ end }};"></span>Äldre</div>
+                    </div>
+
+                    <!-- List -->
+                    <div id="obs-explorer-list" class="obs-explorer-list"></div>
+
+                    <!-- Loading state -->
+                    <div id="obs-explorer-loading" class="obs-explorer-loading" style="display: none;">Laddar fyndplatser...</div>
+
+                    <!-- Disclaimer -->
+                    <p class="obs-explorer-disclaimer">
+                        Observera att allmänna fåglar ofta underrapporteras på Artportalen. Även för vanliga arter kan antalet fyndplatser vara lågt.
+                    </p>
+                </div>
+            </div>

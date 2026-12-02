@@ -16,6 +16,7 @@
     let activeTimePeriod = 'all';
     let currentSpecies = '';
     let currentData = [];
+    let loadNumber = 0;
 
     // ─── COLOR CODING ───
     function getTimePeriod(dateStr) {
@@ -28,6 +29,9 @@
     }
 
     function getPeriodColor(period) {
+        if (document.querySelector('.utforska-karta')) {
+            return { current: '#205d3e', 'last-year': '#286781', decade: '#8a5720', older: '#706174' }[period];
+        }
         switch (period) {
             case 'current': return '#dc2626';
             case 'last-year': return '#f97316';
@@ -92,7 +96,7 @@
             const color = getPeriodColor(obs._period);
 
             // Map marker
-            const marker = L.circleMarker([obs.lat, obs.lng], {
+            const marker = explorerMap && L.circleMarker([obs.lat, obs.lng], {
                 radius: 6 + Math.min(obs.count, 15),
                 fillColor: color,
                 color: color,
@@ -101,16 +105,20 @@
                 fillOpacity: 0.4
             });
 
+            const localityLabel = document.createElement('span');
+            localityLabel.textContent = obs.locality;
+            const localityHTML = localityLabel.innerHTML;
             const popupHTML = `
                 <div class="obs-explorer-popup">
-                    <strong>${obs.locality}</strong><br>
+                    <strong>${localityHTML}</strong><br>
                     Totalt ${obs.count} fynd.<br>
                     Senast: ${formatDate(obs.date)}
                 </div>
             `;
-            marker.bindPopup(popupHTML);
-            marker.addTo(explorerMap);
-            explorerMarkers.push(marker);
+            if (marker) {
+                marker.bindPopup(popupHTML).addTo(explorerMap);
+                explorerMarkers.push(marker);
+            }
 
             // List card
             const card = document.createElement('div');
@@ -120,7 +128,7 @@
 
             card.innerHTML = `
                 <div class="obs-card-header">
-                    <span class="obs-card-locality">${obs.locality}</span>
+                    <span class="obs-card-locality">${localityHTML}</span>
                     <span class="obs-card-count">${obs.count} fynd</span>
                 </div>
                 <div class="obs-card-meta">
@@ -132,12 +140,13 @@
             // Synch: list → map
             card.addEventListener('click', () => {
                 highlightCard(idx);
+                if (!marker) return;
                 explorerMap.setView([obs.lat, obs.lng], 14);
                 marker.openPopup();
             });
 
             // Synch: map → list
-            marker.on('click', () => {
+            if (marker) marker.on('click', () => {
                 highlightCard(idx, true);
             });
         });
@@ -169,7 +178,7 @@
         if (explorerInitialized) return;
 
         const container = document.getElementById('obs-explorer-map');
-        if (!container) return;
+        if (!container || !window.L) return;
 
         // Base layers
         const topoMap = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
@@ -191,7 +200,7 @@
             center: [56.14, 13.05],
             zoom: 12,
             scrollWheelZoom: true,
-            layers: [topoMap]
+            layers: [document.querySelector('.utforska-karta') ? osmMap : topoMap]
         });
 
         L.control.layers({
@@ -233,6 +242,8 @@
 
     // ─── OPEN EXPLORER ───
     window.openObsExplorer = function (speciesName) {
+        const request = ++loadNumber;
+        currentData = [];
         currentSpecies = speciesName;
         activeTimePeriod = 'all';
 
@@ -250,7 +261,8 @@
         if (dialog && !dialog.open) {
             dialog.showModal();
         }
-        document.body.classList.add('lightbox-open');
+        if (dialog) document.body.classList.add('lightbox-open');
+        renderExplorer();
 
         // Show loading
         const loadingEl = document.getElementById('obs-explorer-loading');
@@ -271,9 +283,10 @@
         fetch(baseURL + 'data/astorp_historic_locations.json')
             .then(res => res.json())
             .then(data => {
+                if (request !== loadNumber) return;
                 if (loadingEl) loadingEl.style.display = 'none';
 
-                const locs = data[speciesName] || [];
+                const locs = Object.hasOwn(data, speciesName) ? data[speciesName] : [];
 
                 if (locs.length === 0) {
                     currentData = [];
@@ -295,8 +308,13 @@
                 }));
 
                 renderExplorer();
+                if (!explorerMap && loadingEl) {
+                    loadingEl.style.display = 'block';
+                    loadingEl.textContent = 'Kartan kunde inte laddas. Fyndplatserna visas i listan.';
+                }
             })
             .catch(err => {
+                if (request !== loadNumber) return;
                 if (loadingEl) {
                     loadingEl.style.display = 'block';
                     loadingEl.textContent = 'Kunde inte ladda fyndplatser.';
@@ -325,6 +343,10 @@
                 pill.classList.add('active');
                 activeTimePeriod = pill.dataset.period;
                 renderExplorer();
+                if (!explorerMap && loadingEl) {
+                    loadingEl.style.display = 'block';
+                    loadingEl.textContent = 'Kartan kunde inte laddas. Fyndplatserna visas i listan.';
+                }
             });
         });
 
